@@ -1,14 +1,15 @@
-# External vendor integration
+# Vendor integration
 
-This project is intentionally separated from OEM binary material. The public tree expects an authorized local vendor checkout at `vendor/topdevice/fg95`.
+The build produces its own vendor image. It does not copy a complete factory vendor partition image.
 
-Required integration files to be authored or supplied with permission:
+The expected local vendor source path is `vendor/topdevice/fg95` (or an explicitly configured `FG95_VENDOR_PATH`). A local vendor_proprietary checkout can be integrated there, preserving the necessary module declarations and file destinations.
 
-- `BoardConfigVendor.mk`: verified board build parameters, partition geometry and boot image configuration.
-- `fg95-vendor.mk`: reviewed vendor package and file declarations for the target.
-- Device-specific interfaces and service configuration required for graphics/display, audio, multimedia, input, networking, power and storage.
-- Compatible vendor interface manifests and platform policy, obtained or implemented with the appropriate rights.
+Provide:
 
-The exact package inventory must be checked against the Android 11 reference and its distribution rights before being added. The public `proprietary-files.txt` is deliberately an empty inventory template, not a working extraction manifest.
+- `BoardConfigVendor.mk` for independently verified board/vendor configuration.
+- `fg95-vendor.mk` for the actual vendor packages and reviewed file declarations.
+- Compatible graphics, display, audio, input, multimedia, networking, storage and power interfaces, plus their real service and VINTF configurations.
 
-No download or distribution of factory binaries is provided. No changes to boot verification, access controls or security policy are implied by this integration skeleton.
+An earlier metadata inventory identified 57 selected ordinary vendor files (26 ELF files and 31 configuration/init records). That inventory is not yet a complete dependency closure. Do not infer that the kernel source alone replaces proprietary userspace implementations.
+
+This repository contains no vendor binaries. The commented inventory template is deliberately incomplete until the actual vendor checkout and its build definitions are reconciled. No blank or fake hardware services are provided.

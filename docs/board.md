@@ -1,15 +1,24 @@
-# Board reference
+# FG95 board reference
 
-The project targets TDTV50BS06U, board EL.MT9602-FG95, M7332, ARM32 userspace and Android 11. The factory kernel reference is Linux 4.19.116 and the vendor VNDK reference is 30.
+The project targets TDTV50BS06U / EL.MT9602-FG95, MediaTek M7332, ARM32, Android 11, API level 30 and VNDK 30. The kernel source tree is maintained separately.
 
-The reference device uses dynamic partitions. The product identity and architecture declarations in this repository are a starting point rather than a copy of the factory configuration. A conservative generic ARM CPU variant is used initially; performance tuning and the exact vendor ABI require qualification.
+## Logical layout
 
-## Complete before building a release
+| Component | Reference value |
+| --- | ---: |
+| System (ext4) | 1464733696 bytes |
+| Vendor (ext4) | 249065472 bytes |
+| Super | 2225078272 bytes |
+| OEM group | 2220883968 bytes |
 
-- Confirm the board-specific partition geometry, filesystem configuration and update format against the authorized physical device.
-- Use a qualified kernel revision and exact build configuration, and verify its interface compatibility with required vendor components.
-- Author or obtain authorized hardware and service configuration. Preserve the device's boot integrity and access policy.
-- Confirm the Android TV product feature set, display, graphics, audio, remote control/input, networking, storage and power management.
-- Conduct hardware acceptance and verify a supported recovery path before releasing any installable image.
+The original logical partition metadata contains system and vendor; product and system_ext are embedded within system. These sizes are reference build limits, not a physical partition rewrite recipe.
 
-No factory device-tree dump, raw hardware address tables, recovery image, signing keys or proprietary firmware are part of this public tree.
+The Binder ABI and ARM userspace architecture are separate. The source configuration uses ARM32 with the Android 11 Binder wire format. CPU tuning remains generic until independently qualified.
+
+## Remaining work
+
+- Confirm the exact configuration and module interface of the kernel currently running on the board.
+- Qualify kernel integration with the Android build toolchain.
+- Integrate the actual vendor HAL, VINTF and service components into a separately generated vendor image.
+- Complete boot and recovery packaging only after the board-specific parameters are verified.
+- Validate TV services, audio, video, inputs, network and power behavior.
