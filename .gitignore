@@ -1,0 +1,17 @@
+# Local build products and proprietary material must not enter this repository.
+/out/
+/vendor/
+/firmware/
+/blobs/
+*.bin
+*.img
+*.so
+*.ko
+*.dtb
+*.dtbo
+*.zip
+*.tar
+*.tar.gz
+*.pem
+*.pk8
+*.jks

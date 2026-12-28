@@ -1,0 +1,3 @@
+# Vendor inventory template.
+# Add only individually reviewed entries from an authorized vendor source.
+# No OEM files are redistributed by this repository.
