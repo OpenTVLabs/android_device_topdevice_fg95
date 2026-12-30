@@ -7,12 +7,13 @@
 | CPU | ARM Cortex-A53 |
 | Architecture | ARM (32-bit) |
 | Android | 11 / LineageOS 18.1 |
-| Kernel | Linux 4.19.116 |
+| Factory kernel | Linux 4.19.116 |
+| LineageOS kernel source | Linux 4.19.118 |
 | VNDK | 30 |
 
 ## Kernel
 
-[android_kernel_topdevice_m7332](https://github.com/fakelog/android_kernel_topdevice_m7332)
+[OpenTVLabs/android_kernel_mstar_m7332](https://github.com/OpenTVLabs/android_kernel_mstar_m7332/tree/lineage-18.1)
 
 Product: `lineage_fg95`. See [build requirements](docs/build.md).
 

@@ -3,7 +3,7 @@
 ## Source layout
 
 - Device: `device/topdevice/fg95` (this repository, `lineage-18.1` branch).
-- Kernel: `kernel/topdevice/m7332`, from [android_kernel_topdevice_m7332](https://github.com/fakelog/android_kernel_topdevice_m7332).
+- Kernel: `kernel/topdevice/m7332`, from [OpenTVLabs/android_kernel_mstar_m7332](https://github.com/OpenTVLabs/android_kernel_mstar_m7332/tree/lineage-18.1) (`lineage-18.1` branch).
 - Vendor: `vendor/topdevice/fg95`, actual authorized vendor inputs and makefiles.
 - Android source: LineageOS `lineage-18.1`, including the ATV product recipes.
 
